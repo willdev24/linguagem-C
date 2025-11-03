@@ -21,6 +21,8 @@ struct dadosCartas{  //ESTRUTURA DAS CARTAS
     float AREA ;
     float PIB;
     int turistas;
+    float den_Pop; 
+    float pib_percapita;
     
 };
 
@@ -35,6 +37,8 @@ int main(){//INICIO DO PROGRAMA
     float areaKM; //tamanho da cidade em KM²
     float pib;
     int pontosTuristicos; //quantidade de pontos turisticos
+    float den_Pop; //densidade populacional
+    float pib_percapita; //pib per capita
 
     //VETOR COM AS LETRAS VALIDAS
     char letra[9] ={'A','B','C','D','E','F','G','H'};
@@ -96,6 +100,11 @@ int main(){//INICIO DO PROGRAMA
             carta[i].ESTADO = estado;
 
 
+
+    carta[i].den_Pop = carta[i].POPULACAO / carta[i].AREA; //CÁLCULO DA DENSIDADE POPULACIONAL
+    carta[i].pib_percapita = (carta[i].PIB * 1000000000) / carta[i].POPULACAO; //CÁLCULO DO PIB PER CAPITA
+
+
         printf("Carta %d cadastrada com sucesso!\n", i + 1);
 
 
@@ -107,10 +116,12 @@ for(int i = 0; i < 2; i++) {
     printf("Estado: %c\n", carta[i].ESTADO);
     printf("Código: %s\n", carta[i].CODGO);
     printf("Cidade: %s\n", carta[i].cidade);
-    printf("População: %d\n ", carta[i].POPULACAO);
+    printf("População: %d\n",carta[i].POPULACAO);
     printf("Área (km²): %.2f Km²\n", carta[i].AREA);
     printf("PIB: %.2f BILHOES DE REAIS\n ", carta[i].PIB);
     printf("Pontos Turísticos: %d\n", carta[i].turistas);
+    printf("Densidade Populacional: %.2f habitantes/km²\n", carta[i].den_Pop);
+    printf("PIB per capita: %.2f Reais\n", carta[i].pib_percapita); 
     printf("-------------------------\n");
 }   
 
